@@ -1,0 +1,32 @@
+---
+import { formatShortDate, groupByYear, isoDate, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+{
+  groupByYear(posts).map(([year, items]) => (
+    <section>
+      <h2 class="year meta">{year}</h2>
+      <ul class="post-list">
+        {items.map((post) => (
+          <li>
+            <time class="meta" datetime={isoDate(post.data.date)}>
+              {formatShortDate(post.data.date)}
+            </time>
+            <div>
+              <a class="title" href={`/${post.id}/`}>
+                {post.data.title}
+              </a>
+              {post.data.draft && <span class="meta draft"> draft</span>}
+            </div>
+            {post.data.description && <p class="desc">{post.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}

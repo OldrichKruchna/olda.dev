@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/theme.css';
+import { site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, type = 'website', published, noindex } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.blogTitle} · ${site.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getUTCFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    <meta name="theme-color" content="#0f0f0d" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.title}: ${site.blogTitle}`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? `${site.blogTitle} · ${site.title}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.title} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip meta" href="#main">Skip to content</a>
+    <header class="wrap site-header">
+      <a class="wordmark" href="/" aria-label={`${site.title}, writing`}>olda<span class="dot">.</span>dev<span class="dot">/</span>writing</a>
+      <nav class="meta" aria-label="Site">
+        <a href={site.mainSite}>About</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-footer meta">
+      <span>© {year} {site.author}</span>
+      <nav aria-label="Elsewhere">
+        <a href={site.github}>GitHub</a>
+        <a href="/rss.xml">RSS</a>
+        <a href={site.source}>View source</a>
+      </nav>
+    </footer>
+  </body>
+</html>

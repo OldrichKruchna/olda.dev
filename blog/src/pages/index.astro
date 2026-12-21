@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { site } from '../site';
+
+const posts = await getPosts();
+---
+
+<Base>
+  <h1 class="page-title">{site.blogTitle}</h1>
+  <p class="lede">{site.description}</p>
+  {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">The first post is on its way.</p>}
+</Base>
