@@ -4,9 +4,10 @@ Source of Olda Kruchna's personal site.
 
 | Folder | What it is | Address |
 |---|---|---|
+| `home/` | The main page (Astro) | https://olda.dev (not live yet) |
 | `blog/` | The blog (Astro, posts as Markdown) | https://blog.olda.dev |
 
-The main page (`olda.dev`) will be added as its own folder later and will share the blog's theme (`blog/src/styles/theme.css`). Each folder is deployed as a separate Cloudflare Pages project from this one repository.
+The main page uses the blog's theme (`blog/src/styles/theme.css`) and lists the five latest posts from `blog/src/content/posts/`. Its text and links live in `home/src/site.ts`; a field left as `null` shows as a marked placeholder. Each folder is deployed as a separate Cloudflare Pages project from this one repository.
 
 ## Writing a post
 
@@ -32,7 +33,7 @@ The main page (`olda.dev`) will be added as its own folder later and will share 
 Needs Node 22.
 
 ```sh
-cd blog
+cd blog           # or: cd home
 npm install
 npm run dev       # http://localhost:4321, drafts included
 npm run build     # production build into blog/dist

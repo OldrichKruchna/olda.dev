@@ -9,18 +9,23 @@ permissions:
   contents: read
 
 jobs:
-  blog:
+  build:
+    name: ${{ matrix.folder }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [blog, home]
     defaults:
       run:
-        working-directory: blog
+        working-directory: ${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version-file: blog/.nvmrc
+          node-version-file: ${{ matrix.folder }}/.nvmrc
           cache: npm
-          cache-dependency-path: blog/package-lock.json
+          cache-dependency-path: ${{ matrix.folder }}/package-lock.json
       - run: npm ci
       - run: npm run check
       - run: npm run build

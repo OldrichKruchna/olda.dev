@@ -1,0 +1,15 @@
+---
+import { site } from '../site';
+---
+
+{
+  site.bio ? (
+    site.bio.map((paragraph) => <p>{paragraph}</p>)
+  ) : (
+    <p class="todo">
+      Placeholder: your bio goes here, in three to five sentences. What you work on now, what you
+      have built before, and what you care about when you build. This block is about as long as the
+      real text should be, so you can judge how it reads.
+    </p>
+  )
+}
