@@ -1,0 +1,52 @@
+name: Deploy main page
+
+# Builds home/ and publishes it to GitHub Pages (olda.dev).
+# Also runs when blog posts or the shared theme change, because the main page uses both.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'home/**'
+      - 'blog/src/content/posts/**'
+      - 'blog/src/styles/theme.css'
+      - '.github/workflows/deploy-home.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: home
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: home/.nvmrc
+          cache: npm
+          cache-dependency-path: home/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: home/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
