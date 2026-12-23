@@ -1,0 +1,76 @@
+---
+import { HEIGHT, WIDTH, nameFacets, shade } from '../lib/facets';
+
+const START = { x: -0.7, y: -0.8 };
+---
+
+<svg class="cut-name" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+  {
+    nameFacets().map(({ points, normal }) => {
+      const fill = shade(normal, START.x, START.y);
+      return <polygon points={points} data-n={normal.join(' ')} fill={fill} stroke={fill} />;
+    })
+  }
+</svg>
+
+<style>
+  .cut-name {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .cut-name polygon {
+    /* Same colour as the fill: closes the hairline gaps between neighbours. */
+    stroke-width: 0.3;
+    stroke-linejoin: round;
+  }
+</style>
+
+<script>
+  import { shade } from '../lib/facets';
+
+  const svg = document.querySelector<SVGSVGElement>('.cut-name');
+  if (svg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const facets = [...svg.querySelectorAll('polygon')].map((el) => ({
+      el,
+      normal: el.dataset.n!.split(' ').map(Number) as [number, number, number],
+    }));
+    const light = { x: -0.7, y: -0.8 };
+    const target = { ...light };
+    let frame = 0;
+
+    const step = () => {
+      light.x += (target.x - light.x) * 0.12;
+      light.y += (target.y - light.y) * 0.12;
+      for (const { el, normal } of facets) {
+        const colour = shade(normal, light.x, light.y);
+        el.setAttribute('fill', colour);
+        el.setAttribute('stroke', colour);
+      }
+      const settled = Math.hypot(target.x - light.x, target.y - light.y) < 0.004;
+      frame = settled ? 0 : requestAnimationFrame(step);
+    };
+    const moveTo = (x: number, y: number) => {
+      target.x = Math.max(-1, Math.min(1, x));
+      target.y = Math.max(-1, Math.min(1, y));
+      frame ||= requestAnimationFrame(step);
+    };
+
+    // The light follows the pointer or finger; on touch screens scrolling moves it too.
+    addEventListener(
+      'pointermove',
+      (event) => {
+        const box = svg.getBoundingClientRect();
+        moveTo(
+          ((event.clientX - box.left) / box.width) * 2 - 1,
+          (event.clientY - box.top - box.height / 2) / (innerHeight / 2),
+        );
+      },
+      { passive: true },
+    );
+    if (matchMedia('(hover: none)').matches) {
+      addEventListener('scroll', () => moveTo(-0.7 + (scrollY / innerHeight) * 4, -0.8), { passive: true });
+    }
+  }
+</script>

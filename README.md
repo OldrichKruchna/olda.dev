@@ -4,9 +4,10 @@ Source of Olda Kruchna's personal site.
 
 | Folder | What it is | Address |
 |---|---|---|
+| `home/` | The main page (Astro) | https://olda.dev (not live yet) |
 | `blog/` | The blog (Astro, posts as Markdown) | https://blog.olda.dev |
 
-The main page (`olda.dev`) will be added as its own folder later and will share the blog's theme (`blog/src/styles/theme.css`). Each folder is deployed as a separate Cloudflare Pages project from this one repository.
+The main page uses the blog's theme (`blog/src/styles/theme.css`) and lists the five latest posts from `blog/src/content/posts/`, except those tagged `meta`. Its text and links live in `home/src/site.ts`. Each folder is deployed as a separate Cloudflare Pages project from this one repository.
 
 ## Writing a post
 
@@ -32,7 +33,7 @@ The main page (`olda.dev`) will be added as its own folder later and will share 
 Needs Node 22.
 
 ```sh
-cd blog
+cd blog           # or: cd home
 npm install
 npm run dev       # http://localhost:4321, drafts included
 npm run build     # production build into blog/dist
@@ -49,6 +50,8 @@ One-time setup, in the Cloudflare dashboard:
 3. Build settings: framework preset **Astro**, build command `npm run build`, build output directory `dist`, root directory `blog`.
 4. Save and deploy. The site is then live at `olda-blog.pages.dev`, and every pull request gets its own preview address.
 5. Custom domain: in the Pages project, Custom domains > add `blog.olda.dev`. Because DNS lives at Squarespace, add one record there: `CNAME blog -> olda-blog.pages.dev`. No existing record changes; mail records stay untouched.
+
+The main page is a second Pages project from the same repository, set up the same way with project name `olda-home` and root directory `home`. It rebuilds on every push to `main`, so a new blog post also shows up in its "Latest writing" list.
 
 ## What is in the blog
 

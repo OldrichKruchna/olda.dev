@@ -1,0 +1,23 @@
+---
+import { site } from '../site';
+
+const links = [
+  ...(site.email ? [{ name: 'Email', href: `mailto:${site.email}`, text: site.email }] : []),
+  { name: 'LinkedIn', href: site.linkedin, text: site.title },
+  { name: 'GitHub', href: site.github, text: 'oldrichkruchna' },
+];
+---
+
+<section class="block" aria-labelledby="contact">
+  <h2 id="contact">Contact</h2>
+  <dl class="contact">
+    {
+      links.map(({ name, href, text }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd><a href={href}>{text}</a></dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
