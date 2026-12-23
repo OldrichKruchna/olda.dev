@@ -51,6 +51,8 @@ One-time setup, in the Cloudflare dashboard:
 4. Save and deploy. The site is then live at `olda-blog.pages.dev`, and every pull request gets its own preview address.
 5. Custom domain: in the Pages project, Custom domains > add `blog.olda.dev`. Because DNS lives at Squarespace, add one record there: `CNAME blog -> olda-blog.pages.dev`. No existing record changes; mail records stay untouched.
 
+The main page is a second Pages project from the same repository, set up the same way with project name `olda-home` and root directory `home`. It rebuilds on every push to `main`, so a new blog post also shows up in its "Latest writing" list.
+
 ## What is in the blog
 
 - `/` lists all posts by year. `/<post>/` is a post. `/tags/<tag>/` lists posts with a tag.
