@@ -1,11 +1,10 @@
 ---
 import { site } from '../site';
 
-const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const links = [
-  { name: 'Email', href: site.email && `mailto:${site.email}`, text: site.email, todo: 'your address' },
-  { name: 'LinkedIn', href: site.linkedin, text: site.linkedin && bare(site.linkedin), todo: 'your profile link' },
-  { name: 'GitHub', href: site.github, text: bare(site.github), todo: '' },
+  ...(site.email ? [{ name: 'Email', href: `mailto:${site.email}`, text: site.email }] : []),
+  { name: 'LinkedIn', href: site.linkedin, text: site.title },
+  { name: 'GitHub', href: site.github, text: 'oldrichkruchna' },
 ];
 ---
 
@@ -13,10 +12,10 @@ const links = [
   <h2 id="contact">Contact</h2>
   <dl class="contact">
     {
-      links.map(({ name, href, text, todo }) => (
+      links.map(({ name, href, text }) => (
         <div>
           <dt>{name}</dt>
-          <dd>{href ? <a href={href}>{text}</a> : <span class="todo">Placeholder: {todo}</span>}</dd>
+          <dd><a href={href}>{text}</a></dd>
         </div>
       ))
     }

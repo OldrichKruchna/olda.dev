@@ -7,7 +7,7 @@ Source of Olda Kruchna's personal site.
 | `home/` | The main page (Astro) | https://olda.dev (not live yet) |
 | `blog/` | The blog (Astro, posts as Markdown) | https://blog.olda.dev |
 
-The main page uses the blog's theme (`blog/src/styles/theme.css`) and lists the five latest posts from `blog/src/content/posts/`. Its text and links live in `home/src/site.ts`; a field left as `null` shows as a marked placeholder. Each folder is deployed as a separate Cloudflare Pages project from this one repository.
+The main page uses the blog's theme (`blog/src/styles/theme.css`) and lists the five latest posts from `blog/src/content/posts/`, except those tagged `meta`. Its text and links live in `home/src/site.ts`. Each folder is deployed as a separate Cloudflare Pages project from this one repository.
 
 ## Writing a post
 
