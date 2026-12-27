@@ -1,6 +1,6 @@
 # olda.dev
 
-Source of Olda Kruchna's personal site.
+Source of Olda Kruchňa's personal site.
 
 | Folder | What it is | Address |
 |---|---|---|
