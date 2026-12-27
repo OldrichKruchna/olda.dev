@@ -12,7 +12,7 @@ interface Site {
 }
 
 export const site: Site = {
-  title: 'Olda Kruchna',
+  title: 'Olda Kruchňa',
   positioning: 'Senior Staff Engineer and squad lead at SecurityScorecard.',
   bio: [
     'I have been at SecurityScorecard since 2019. I started there as a fullstack developer, went on to lead the Growth team as its tech lead, and now lead a squad.',
