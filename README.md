@@ -6,6 +6,7 @@ Source of Olda Kruchňa's personal site.
 |---|---|---|
 | `home/` | The main page (Astro) | https://olda.dev |
 | `blog/` | The blog (Astro, posts as Markdown) | https://blog.olda.dev |
+| `rubic/` | 2×2 cube course in Czech (one static page, no build) | https://rubic.olda.dev |
 
 The main page uses the blog's theme (`blog/src/styles/theme.css`) and lists the five latest posts from `blog/src/content/posts/`, except those tagged `meta`. Its text and links live in `home/src/site.ts`. The main page is hosted on GitHub Pages and the blog on Cloudflare Pages; both publish themselves when `main` changes.
 
@@ -56,6 +57,14 @@ One-time setup, in the Cloudflare dashboard:
 3. Build settings: framework preset **Astro**, build command `npm run build`, build output directory `dist`, root directory `blog`.
 4. Save and deploy. The site is then live at `olda-blog.pages.dev`, and every pull request gets its own preview address.
 5. Custom domain: in the Pages project, Custom domains > add `blog.olda.dev`. Because DNS lives at Squarespace, add one record there: `CNAME blog -> olda-blog.pages.dev`. No existing record changes; mail records stay untouched.
+
+## Deploying the cube course (Cloudflare Pages)
+
+One-time setup, same as the blog, with these values:
+
+1. Project name `olda-rubic`, production branch `main`.
+2. Framework preset **None**, build command empty, build output directory `public`, root directory `rubic`.
+3. Custom domain `rubic.olda.dev`, then one record at Squarespace: `CNAME rubic -> olda-rubic.pages.dev` (use the address Cloudflare shows if it differs).
 
 ## What is in the blog
 
