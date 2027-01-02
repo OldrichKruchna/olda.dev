@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Kurz kostky 2×2</title>
+<meta name="description" content="Interaktivní kurz skládání kostky 2×2: animovaná 3D kostka, tři sestavy a trénink s nápovědou, do kterého nahraješ i svou vlastní kostku.">
+<meta property="og:title" content="Kurz kostky 2×2">
+<meta property="og:url" content="https://rubic.olda.dev/">
+<link rel="canonical" href="https://rubic.olda.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(fonts/rubik-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-161, U+164-17F, U+192, U+1FC-1FF, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20AA, U+20AE, U+20B4, U+20B8-20B9, U+20BD}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(fonts/rubik-latin-wght-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+:root{color-scheme:light;--k:#14161a;--b:#1557b0;--y:#ffdb1f;--o:#ff7f1f;--r:#b9141f;--g:#14692b}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--b);color:var(--k);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(36px,6vw,72px) max(5vw,18px)}section>div{max-width:1080px;margin:auto}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 14px;text-wrap:balance}h1{font-size:clamp(36px,8vw,52px)}h2{font-size:clamp(30px,6vw,44px)}
+h3{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;max-width:62ch}
+button{font:500 16px Rubik,system-ui,sans-serif;min-height:46px;padding:8px 14px;border:2px solid currentColor;border-radius:10px;background:none;color:inherit;cursor:pointer}
+button.m{background:var(--k);color:#fff;border-color:var(--k)}button[aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid currentColor;outline-offset:3px}button:disabled{opacity:.4}
+.blue,.red,.green{color:#fff}.blue{background:var(--b)}.white{background:#fff}.yellow{background:var(--y)}.orange{background:var(--o)}.red{background:var(--r)}.green{background:var(--g)}
+.two{display:grid;gap:24px 48px;align-items:center}@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+canvas{display:block;width:100%;height:300px;touch-action:pan-y;cursor:grab}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.say{font-weight:700;font-size:20px;min-height:30px;text-align:center;margin:0 auto 10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 12px}.chips span{min-width:36px;padding:4px 6px;text-align:center;font-weight:700;font-size:18px;border-radius:7px;border:2px solid currentColor}
+.chips .on{background:var(--k);color:#fff;border-color:var(--k)}.chips .ok{opacity:.35}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.done{margin-top:26px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<section class="blue" id="start"><div class="two">
+<div><h1>Nauč se složit kostku 2×2</h1>
+<p>Naučíš se postup, který funguje na <b>každé kostce 2×2 a z každého zamíchání</b>. Popisky „předek“ a „pravá“ pod kostkou ukazují, jak ji držet. Tažením nakoukneš z jiného boku, po puštění se vrátí zpět. Nemusíš počítat tahy dopředu: podíváš se, poznáš situaci a uděláš jednu ze tří sestav.</p>
+<style>.faces{display:flex;gap:6px;padding:0;margin:0;list-style:none}.faces a{display:grid;place-items:center;width:46px;height:46px;border-radius:9px;border:2px solid #fff;color:#fff;font-weight:800;text-decoration:none}.faces .ok{box-shadow:inset 0 0 0 3px #14161a}</style>
+<p><b id="prog">Hotové lekce: 0 ze 6</b></p><ul class="faces" id="faces"></ul></div>
+<div class="player" data-p="hero"></div>
+</div></section>
+
+<section class="red" id="tahy"><div>
+<h2>1. Šest tahů, nic víc</h2>
+<div class="two"><div><p>Kostku drž pořád stejně, podle popisků <b>předek</b> a <b>pravá</b>. Otáčej jen jednou vrstvou, vždy o <b>čtvrt otáčky</b>. Ťukni na tah a sleduj, co udělá.</p>
+<style>.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}.mv button{display:flex;align-items:center;gap:10px;text-align:left;line-height:1.2}.mv b{font-size:24px;min-width:32px}</style>
+<div class="mv" id="mv"></div>
+<p><b>Apostrof</b> znamená opačný směr. V jiných návodech uvidíš i <b>R2</b>: to je stejný tah dvakrát. Tady ho vždy píšeme jako R&nbsp;R.</p></div>
+<div><canvas id="c1" role="img" aria-label="Kostka předvádějící zvolený tah"></canvas><p class="say" id="s1">Zkus některý tah</p><div class="ctl"><button id="r1">Srovnat kostku</button></div></div></div>
+</div></section>
+
+<section class="blue" id="rohy"><div>
+<h2>2. Tři principy, na kterých to stojí</h2>
+<div class="two"><div><h3>Skládáš rohy, ne barvy</h3><p>Kostka má <b>8 rohů</b> a každý má 3 barvy, které k sobě patří napořád. Roh může být na správném místě, a přesto zkroucený.</p>
+<h3>Postupuješ po vrstvách</h3><p>Nejdřív spodek, pak vršek. Každý další krok musí zachovat to, co už je hotové.</p>
+<h3>Vytáhni, pohni, vrať</h3><p>Sestava na chvíli rozebere hotovou část, změní něco nahoře a zase ji vrátí. Proto se uprostřed nelekej, že se kostka „rozbila“, a sestavu vždy dokonči.</p>
+<p>Na běžné kostce jsou naproti sobě tyto barvy, takže se nikdy nepotkají na jednom rohu. Máš jinou? Začni libovolnou barvou, postup je stejný.</p>
+<style>.op{display:grid;gap:8px;margin-bottom:16px}.op div{display:grid;grid-template-columns:1fr 1fr;font-weight:700;border-radius:10px;overflow:hidden;border:2px solid #14161a}.op span{padding:10px;text-align:center}</style>
+<div class="op"><div><span style="background:#fff;color:#14161a">bílá</span><span style="background:#ffdb1f;color:#14161a">žlutá</span></div><div><span style="background:#14692b">zelená</span><span style="background:#1f6fd6">modrá</span></div><div><span style="background:#b9141f">červená</span><span style="background:#ff7f1f;color:#14161a">oranžová</span></div></div></div>
+<div class="player" data-p="piece"></div></div>
+</div></section>
+
+<section class="white" id="bila"><div>
+<h2>3. Bílá vrstva dole</h2>
+<div class="two"><div>
+<p><b>Princip:</b> sousední rohy k sobě patří, když se shodují i barvy na boku, nejen bílá. Roh vždy připravíš nad jeho místo a sestavou ho zasuneš.</p><p>Vyber si jeden bílý roh a polož kostku tak, aby byl <b>dole vlevo vepředu</b> a bílou měl <b>dolů</b>. K němu postupně přidáš tři další.</p>
+<style>.st{padding-left:24px;margin:0 0 16px}.st li{margin-bottom:8px}</style>
+<ol class="st"><li>Podívej se na přední barvu hotového rohu, třeba zelenou.</li><li>Najdi roh, který má bílou <b>a tuto barvu</b>.</li><li>Otáčej vrškem, dokud není <b>nahoře vpravo vepředu</b>.</li><li>Podle toho, kam kouká bílá, opakuj sestavu <b>R U R' U'</b>.</li><li>Otoč celou kostku tak, aby právě hotový roh byl vlevo vepředu, a pokračuj dalším.</li></ol></div>
+<div class="player" data-p="white"></div></div>
+<p style="margin-top:18px"><b>Roh je dole, ale špatně?</b> Dej ho vpravo dolů vepředu a udělej sestavu jednou. Vyskočí nahoru a pokračuješ bodem 3. Když je na správném místě a jen zkroucený, pomůže sestava 2× (bílá kouká doprava) nebo 4× (bílá kouká dopředu).</p>
+</div></section>
+
+<section class="yellow" id="zluta"><div>
+<h2>4. Celý vršek žlutý</h2>
+<div class="two"><div><p><b>Princip:</b> teď rohy jen kroutíš, na jejich místě nezáleží. Sestava nechá spodek celý a překroutí tři horní rohy.</p><p>Bílou nech dole. Spočítej, kolik <b>žlutých kouká nahoru</b>, a podle toho kostku natoč. Sestava je vždy stejná: <b>R U R' U R U U R'</b>.</p>
+<p>Pak se podívej znovu a opakuj. Nejpozději po <b>třetím</b> opakování je vršek celý žlutý. Barvy na bocích zatím neřeš.</p></div>
+<div class="player" data-p="top"></div></div>
+</div></section>
+
+<section class="orange" id="konec"><div>
+<h2>5. Prohoď poslední rohy</h2>
+<div class="two"><div><p><b>Princip:</b> rohy už nekroutíš, jen je přesouváš. Dva rohy, které k sobě patří, necháš být a prohodíš zbylé dva.</p><p>Vršek i spodek už sedí, jen horní rohy mohou být na cizích místech. Hledej nahoře <b>bok se dvěma stejnými barvami</b> a dej ho <b>vlevo</b>.</p>
+<p>Sestava prohodí dva rohy vpravo. Uč se ji po částech:</p>
+<style>.part{display:grid;gap:8px;margin-bottom:16px}.part b{background:#14161a;color:#fff;border-radius:10px;padding:10px 14px;font-size:22px;letter-spacing:.04em}</style>
+<div class="part"><b>R U R' U'</b><b>R' F R R</b><b>U' R' U'</b><b>R U R' F'</b></div>
+<p>Nakonec už jen dotoč horní vrstvu, aby boky seděly.</p></div>
+<div class="player" data-p="swap"></div></div>
+</div></section>
+
+<section class="green" id="trenink"><div>
+<h2>6. Teď ty</h2>
+<div class="two"><div>
+<p>Každé zamíchání je jiné, rozhoduješ vždy podle stejných pravidel. Vyber, co chceš trénovat. Otáčej tlačítky, a když nevíš, řekni si o radu. Nebo nahraj <b>svou vlastní kostku</b> ze dvou fotek.</p>
+<div class="row" id="modes"></div>
+<style>#mine{background:#fff;color:#14161a;border-radius:12px;padding:16px;margin-bottom:14px}#mine[hidden]{display:none}#mine .ph{margin-bottom:18px}#mine canvas{height:auto;touch-action:none;cursor:crosshair;border-radius:10px;margin:10px 0}#mine canvas[hidden]{display:none}#mine label{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;border-radius:10px;background:#14161a;color:#fff;font-weight:500;cursor:pointer}#mine input{position:absolute;width:1px;height:1px;opacity:0}#mine label:focus-within{outline:3px solid #14692b;outline-offset:3px}#mine p{margin:0 0 10px}.pal{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pal button{width:46px;padding:0;border:3px solid #14161a}</style>
+<div id="mine" hidden>
+<div class="ph" data-i="0"><h3>1. Přední strana</h3><p>Polož kostku na stůl rohem k sobě a vyfoť ji šikma shora, ať vidíš vršek a dva boky. Levý z nich bude <b>předek</b>.</p><label>Vybrat 1. fotku<input type="file" id="f0" accept="image/*"></label><p class="tip" aria-live="polite" style="margin-top:10px;font-weight:700;min-height:3em"></p><canvas hidden></canvas><div class="pal"></div><button class="re" hidden>Označit rohy znovu</button></div>
+<div class="ph" data-i="1"><h3>2. Zadní strana</h3><p>Otoč kostku na stole o <b>půl otáčky</b>. Vršek nech nahoře a žádnou vrstvou nehýbej. Vyfoť ji stejně.</p><label>Vybrat 2. fotku<input type="file" id="f1" accept="image/*"></label><p class="tip" aria-live="polite" style="margin-top:10px;font-weight:700;min-height:3em"></p><canvas hidden></canvas><div class="pal"></div><button class="re" hidden>Označit rohy znovu</button></div>
+<p id="mr" aria-live="polite" style="font-weight:700"></p><button class="m" id="use" disabled>Načíst moji kostku</button>
+<p style="margin-top:12px;font-size:15px">Fotky zůstávají v telefonu, nikam se neposílají.</p></div>
+<div style="background:#fff;color:#14161a;border-radius:12px;padding:16px;margin-bottom:14px" aria-live="polite"><h3 id="ht">Připraveno</h3><p id="hx" style="margin:0"></p><div class="chips" id="hc" style="justify-content:flex-start;margin:10px 0 0"></div></div>
+<div class="row"><button class="m" id="hint">Poraď mi</button><button class="m" id="step" disabled>Další tah</button><button class="m" id="show" disabled>Předveď vše</button></div></div>
+<div><canvas id="c6" role="img" aria-label="Tréninková kostka"></canvas>
+<style>.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pad button{font-weight:700;font-size:19px;padding:8px 4px}.pad .w{grid-column:span 2;font-size:15px}</style>
+<div class="pad" id="pad"></div><p class="say" id="s6" style="margin-top:12px">Tahů: 0</p></div></div>
+</div></section>
+
+<section class="white" id="tahak"><div>
+<h2>Tahák pro každou kostku 2×2</h2>
+<style>.ch{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.ch div{padding:18px;border-radius:12px;border:3px solid #14161a}.ch strong{display:block;font-size:23px;line-height:1.3;margin:6px 0}.ch p{margin:0}</style>
+<div class="ch"><div><h3>Bílý roh dolů</h3><strong>R U R' U'</strong><p>Bílá vpravo 1×, nahoře 3×, vepředu 5×.</p></div>
+<div style="background:var(--y)"><h3>Žlutý vršek</h3><strong>R U R' U R U U R'</strong><p>Vlevo vepředu: 1 žlutá → kouká nahoru, 0 → doleva, 2 → dopředu.</p></div>
+<div style="background:var(--o)"><h3>Prohození vpravo</h3><strong>R U R' U' R' F R R U' R' U' R U R' F'</strong><p>Stejné barvy drž vlevo. Nejsou nikde? Udělej sestavu odkudkoli a hledej znovu.</p></div></div>
+</div></section>
+
+<script>
+{
+/*ENGINE*/
+const P=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])for(const a of'xyz')P.push([x,y,z,a]);
+const ix={};P.forEach((p,i)=>ix[p.join()]=i);
+const sw=(a,p,q)=>a==p?q:a==q?p:a;
+const RX=([x,y,z,a])=>[x,z,-y,sw(a,'y','z')],RY=([x,y,z,a])=>[-z,y,x,sw(a,'x','z')],RZ=([x,y,z,a])=>[y,-x,z,sw(a,'x','y')];
+const M={U:[1,1,RY,-1],R:[0,1,RX,-1],F:[2,1,RZ,-1],y:[1,0,RY,-1]};
+const one=(s,f)=>{const [k,v,r]=M[f],o=[];P.forEach((p,j)=>o[ix[(v&&p[k]!=v?p:r(p)).join()]]=s[j]);return o};
+const mv=(s,m)=>{for(let i=m[1]?3:1;i--;)s=one(s,m[0]);return s};
+const L=a=>a.split(' ').filter(Boolean),run=(s,a)=>L(a).reduce(mv,s),inv=a=>L(a).reverse().map(m=>m[1]?m[0]:m+"'").join(' ');
+const SOL=P.map(([x,y,z,a])=>a=='x'?(x<0?'R':'O'):a=='y'?(y<0?'W':'Y'):(z<0?'B':'G'));
+const SEXY="R U R' U'",SUNE="R U R' U R U U R'",SWAP="R U R' U' R' F R R U' R' U' R U R' F'";
+const at=(s,x,y,z)=>[...'xyz'].map(a=>s[ix[[x,y,z,a]]]).join(''),srt=t=>[...t].sort().join('');
+const CN={W:'bílá',Y:'žlutá',O:'oranžová',R:'červená',G:'zelená',B:'modrá'},CA={O:'oranžovou',R:'červenou',G:'zelenou',B:'modrou'};
+const DS=[[-1,-1,1],[1,-1,1],[1,-1,-1],[-1,-1,-1]],US=[[1,1,1],[1,1,-1],[-1,1,-1],[-1,1,1]];
+const rep=(a,n)=>Array(n).fill(a).join(' ');
+const nY=s=>US.filter(c=>at(s,...c)[1]=='Y').length;
+const solved=s=>[0,1,2,3].some(i=>run(SOL,rep('y',i)).join()==s.join());
+function hint(s){
+ if(solved(s))return{t:'Složeno!',x:'Kostka je hotová. Ťukni na režim nahoře a dostaneš nové zamíchání.',a:''};
+ let best=-1,K;for(let i=0;i<4;i++){const k=run(SOL,rep('y',i)),o=DS.map(c=>at(k,...c)==at(s,...c)),n=o.filter(Boolean).length+(o[0]&&!o[1]?.5:0);if(n>best){best=n;K=k}}
+ best|=0;
+ if(best<4){
+  const ok=c=>at(K,...c)==at(s,...c);
+  if(ok(DS[1])||!ok(DS[0])&&best)return{t:'Otoč celou kostku',x:'Hotový bílý roh má být dole vlevo vepředu a volné místo vpravo od něj.',a:'y'};
+  const w=at(K,...DS[1]),id=srt(w),nm=`bílá, ${CN[w[2]]} a ${CN[w[0]]}`;
+  const u=US.findIndex(c=>srt(at(s,...c))==id);
+  if(u>0)return{t:'Dej roh nad volné místo',x:`Hledáš roh ${nm}. Otoč vrškem, aby byl vpravo nahoře vepředu.`,a:["","U","U U","U'"][u]};
+  if(u==0){const c=at(s,...US[0]),n=c[0]=='W'?1:c[1]=='W'?3:5;return{t:`Sestava R U R' U' ${n}×`,x:`Roh ${nm} je na místě nad mezerou a bílá kouká ${n==1?'doprava':n==3?'nahoru':'dopředu'}.`,a:rep(SEXY,n)}}
+  const d=DS.findIndex(c=>srt(at(s,...c))==id);
+  if(d==1){const n=at(s,...DS[1])[2]=='W'?4:2;return{t:`Sestava R U R' U' ${n}×`,x:`Roh ${nm} je správně dole, jen zkroucený.`,a:rep(SEXY,n)}}
+  return{t:'Vytáhni roh nahoru',x:`Roh ${nm} je dole na cizím místě. Dej ho dopředu vpravo a udělej sestavu jednou.`,a:TURN[d]+' '+SEXY}
+ }
+ const n=nY(s);
+ if(n<4){const k=n==1?1:n==0?0:2;for(let i=0;i<4;i++){if(at(run(s,rep('y',i)),...DS[0].map((v,j)=>j==1?1:v))[k]=='Y'){
+   if(i)return{t:'Natoč celou kostku',x:`Nahoru ${n==1?'kouká 1 žlutá':n==0?'nekouká žádná žlutá':'koukají 2 žluté'}. Roh vlevo vepředu má mít žlutou ${['doleva','nahoru','dopředu'][k]}.`,a:i==3?"y'":rep('y',i)};
+   return{t:'Sestava na žlutý vršek',x:`Držíš správně: žlutá vlevo vepředu kouká ${['doleva','nahoru','dopředu'][k]}. Udělej ${SUNE}.`,a:SUNE}}}}
+ for(const a of["U","U'","U U"])if(solved(run(s,a)))return{t:'Už jen dotočit',x:'Otoč horní vrstvou, aby boky seděly.',a};
+ const pr=t=>at(t,-1,1,1)[0]==at(t,-1,1,-1)[0];
+ for(let i=0;i<4;i++)if(pr(run(s,rep('U',i))))return i?{t:'Stejné barvy doleva',x:'Nahoře je bok se dvěma stejnými barvami. Otoč vrškem, aby byl vlevo.',a:i==3?"U'":rep('U',i)}:{t:'Prohoď rohy vpravo',x:`Dvě stejné barvy máš vlevo. Udělej ${SWAP}.`,a:SWAP};
+ return{t:'Žádný bok se stejnými barvami',x:`Udělej sestavu odkudkoli, pak se dvojice objeví: ${SWAP}.`,a:SWAP};
+}
+const TURN={};for(const d of[0,2,3])for(const t of['y',"y'",'y y']){const m=P.map(()=>'-');m[ix[[...DS[d],'y']]]='*';if(run(m,t)[ix[[...DS[1],'y']]]=='*')TURN[d]=t}
+/*END*/
+const HEX={W:'#ffffff',Y:'#ffdb1f',O:'#ff7a14',R:'#d01c28',G:'#1f9e3c',B:'#1e63c8','.':'#6f757f'};
+const NAME={U:'Horní vrstva doleva',"U'":'Horní vrstva doprava',R:'Pravá strana nahoru',"R'":'Pravá strana dolů',F:'Přední stěna po směru hodin',"F'":'Přední stěna proti směru hodin',y:'Celá kostka doleva',"y'":'Celá kostka doprava'};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const views=[];
+class Cube{
+ constructor(c,s,yaw=-.55){this.c=c;this.s=s;this.yaw=this.y0=yaw;this.pit=.55;this.t=0;this.m=null;this.q=[];views.push(this);
+  let d=null;c.onpointerdown=e=>{if(this.m)return;this.hm=0;d=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!d)return;if(this.m){d=null;return}this.yaw+=(e.clientX-d[0])*.01;if(e.pointerType=='mouse')this.pit=Math.max(-1.3,Math.min(1.3,this.pit+(e.clientY-d[1])*.01));d=[e.clientX,e.clientY];this.draw()};
+  c.onpointerup=c.onpointercancel=()=>{if(d){d=null;this.home()}};ro.observe(c)}
+ home(){const a=this.yaw,b=this.pit,id=this.hm=Math.random()||1,t0=performance.now();const f=t=>{if(this.hm!==id)return;const k=still?1:Math.min(1,Math.max(0,(t-t0)/250));this.yaw=a+(this.y0-a)*k;this.pit=b+(.55-b)*k;this.draw();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ set(s){this.q=[];this.m=null;this.t=0;this.run=(this.run||0)+1;this.s=s;this.draw()}
+ move(m,ms=520){return new Promise(r=>{this.q.push([m,ms,r]);if(!this.m)this.next()})}
+ next(){const n=this.q.shift();if(!n)return;const[m,ms,r]=n,id=this.run;this.m=m;if(this.yaw!=this.y0||this.pit!=.55)this.home();const t0=performance.now();
+  const f=t=>{if(id!==this.run)return r(0);let k=still?1:Math.min(1,Math.max(0,(t-t0)/ms));this.t=k<.5?2*k*k:1-2*((1-k)**2);
+   if(k<1){this.draw();requestAnimationFrame(f)}else{this.s=mv(this.s,m);this.m=null;this.t=0;this.draw();r(1);if(!this.m)this.next()}};requestAnimationFrame(f)}
+ draw(){const c=this.c,w=c.clientWidth,h=c.clientHeight;if(!w)return;const dp=Math.min(2,devicePixelRatio||1);if(c.width!=w*dp|0||c.height!=h*dp|0){c.width=w*dp|0;c.height=h*dp|0}
+  const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);const S=Math.min(w,h)*.245,cy=Math.cos(this.yaw),sy=Math.sin(this.yaw),cp=Math.cos(this.pit),sp=Math.sin(this.pit),D=9;
+  const cam=([x,y,z])=>{const X=x*cy+z*sy,Z=-x*sy+z*cy;return[X,y*cp-Z*sp,y*sp+Z*cp]},pj=v=>{const k=D/(D-v[2]);return[w/2+v[0]*S*k,h/2-v[1]*S*k]};
+  const mm=this.m&&M[this.m[0]],ang=mm?-(this.m[1]?-1:1)*this.t*Math.PI/2:0,ca=Math.cos(ang),sa=Math.sin(ang);
+  const tr=(v,on)=>{if(!on)return v;const[x,y,z]=v,k=mm[0];return k==0?[x,y*ca-z*sa,y*sa+z*ca]:k==1?[x*ca+z*sa,y,-x*sa+z*ca]:[x*ca-y*sa,x*sa+y*ca,z]};
+  g.fillStyle=getComputedStyle(c).color;g.textAlign='center';g.textBaseline='middle';g.font='700 19px Rubik,system-ui,sans-serif';
+  for(const[l,nn,o,u]of[['předek',[0,0,1],[0,-1.17,1],[1,0,0]],['pravá',[1,0,0],[1,-1.17,0],[0,0,-1]],['levá',[-1,0,0],[-1,-1.17,0],[0,0,1]],['zadek',[0,0,-1],[0,-1.17,-1],[-1,0,0]]]){const N=cam(nn),C=cam(nn);if(N[0]*-C[0]+N[1]*-C[1]+N[2]*(D-C[2])<1.2)continue;const A=pj(cam(o)),B=pj(cam(o.map((v,i)=>v+u[i]*.3))),V=pj(cam([o[0],o[1]-.3,o[2]])),q=.3*S;g.save();g.transform((B[0]-A[0])/q,(B[1]-A[1])/q,(V[0]-A[0])/q,(V[1]-A[1])/q,A[0],A[1]);g.fillText(l,0,0);g.restore()}
+  const cub=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1]){const p=[x,y,z],on=!!mm&&(!mm[1]||p[mm[0]]==mm[1]);cub.push({p,on,d:cam(tr(p.map(v=>v/2),on))[2]})}
+  let side=0;if(mm&&mm[1]){const e=[0,0,0];e[mm[0]]=1;side=cam(e)[2]*D>0?1:-1}
+  cub.sort((a,b)=>(side?(a.on-b.on)*side:0)||a.d-b.d);
+  for(const{p,on}of cub)for(let k=0;k<3;k++)for(const sg of[-1,1]){const o=[0,1,2].filter(i=>i!=k),qd=(e,l)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const v=[];v[k]=p[k]*.5+sg*l;v[o[0]]=p[o[0]]*.5+a*e;v[o[1]]=p[o[1]]*.5+b*e;return cam(tr(v,on))});
+   const q=qd(.49,.49),n=[0,0,0];n[k]=sg;const N=cam(tr(n,on)),ce=q.reduce((a,v)=>a.map((t,i)=>t+v[i]/4),[0,0,0]);if(N[0]*-ce[0]+N[1]*-ce[1]+N[2]*(D-ce[2])<=0)continue;
+   const poly=(q,f)=>{g.beginPath();q.forEach((v,i)=>{const a=pj(v);i?g.lineTo(...a):g.moveTo(...a)});g.closePath();g.fillStyle=f;g.fill();if(f[0]=='#'&&f!='#14161a'){g.strokeStyle=f;g.lineWidth=S*.05;g.lineJoin='round';g.stroke()}};
+   poly(q,'#14161a');if(sg==p[k]){poly(qd(.41,.495),HEX[this.s[ix[[...p,'xyz'[k]]]]]);const sh=Math.max(0,.07-N[1]*.08);if(sh>.02)poly(qd(.435,.495),`rgba(0,0,0,${sh.toFixed(2)})`)}}
+ }}
+const ro=new ResizeObserver(()=>views.forEach(v=>v.draw()));
+const $=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,t));
+
+const gray=(s,f)=>s.map((c,i)=>f(P[i],c,s)?c:'.');
+const from=(a)=>run(SOL,inv(a));
+const wc=n=>({s:gray(from(rep(SEXY,n)),(p,c,s)=>p[1]<0&&!(p[0]>0&&p[2]>0)||p.slice(0,3).join()=='1,1,1'),a:rep(SEXY,n)});
+const yel=a=>({s:gray(from(a),(p,c)=>p[1]<0||c=='Y'),a:SUNE});
+const TWO=[SUNE,SUNE,'U U',SUNE].join(' ');
+const DATA={
+ hero:{c:[{s:run(SOL,"R U F' U R' F U"),a:inv("R U F' U R' F U")}]},
+ piece:{yaw:-.55,c:[{n:'Jeden roh',t:'Sleduj jeden roh: barvy drží pořád u sebe.',s:gray(SOL,p=>p.slice(0,3).join()=='1,1,1'),a:"R U U F R' U' F U"}]},
+ white:{c:[{n:'Bílá vpravo',t:'Bílá kouká doprava: sestavu udělej 1×.',...wc(1)},{n:'Bílá nahoře',t:'Bílá kouká nahoru: sestavu udělej 3×.',...wc(3)},{n:'Bílá vepředu',t:'Bílá kouká dopředu: sestavu udělej 5×.',...wc(5)}]},
+ top:{yaw:.6,c:[{n:'1 žlutá nahoře',t:'Dej ji vlevo dopředu.',...yel(SUNE)},{n:'Žádná',t:'Roh vlevo vepředu má mít žlutou doleva. Po sestavě bude nahoře 1.',...yel(SUNE+' '+SUNE)},{n:'2 žluté',t:'Roh vlevo vepředu má mít žlutou dopředu. Pak se podívej znovu.',...yel(TWO)}]},
+ swap:{yaw:.6,c:[{n:'Dvojice je vlevo',t:'Vlevo nahoře jsou dvě stejné barvy. Stačí sestava 1×.',s:from(SWAP),a:SWAP},{n:'Žádná dvojice',t:'Udělej sestavu, dej novou dvojici doleva a zopakuj ji.',s:from(SWAP+' U U '+SWAP),a:SWAP+' U U '+SWAP}]}};
+document.querySelectorAll('.player').forEach(el=>{
+ const d=DATA[el.dataset.p];let cs=d.c[0],i=0,play=0,busy=0;
+ el.innerHTML=(d.c[1]?`<div class="row cs">${d.c.map((c,k)=>`<button data-k="${k}" aria-pressed="${!k}">${c.n}</button>`).join('')}</div>`:'')+`<p class="tx"></p><canvas role="img" aria-label="Animovaná kostka 2×2, otáčí se tažením"></canvas><p class="say"></p><div class="chips"></div><div class="ctl"><button class="bk" aria-label="Krok zpět">Zpět</button><button class="m pl"></button><button class="fw" aria-label="Krok vpřed">Další tah</button></div>`;
+ const q=s=>el.querySelector(s),cube=new Cube(q('canvas'),cs.s,d.yaw);
+ const ui=()=>{const A=L(cs.a);q('.tx').textContent=cs.t||'';q('.tx').hidden=!cs.t;q('.chips').innerHTML=A.map((m,k)=>`<span class="${k<i?'ok':k==i?'on':''}">${m}</span>`).join('');q('.say').textContent=i<A.length?NAME[A[i]]:'Hotovo';q('.pl').textContent=play?'Zastavit':i==A.length?'Znovu':'Přehrát';q('.bk').disabled=!i||busy;q('.fw').disabled=i==A.length||busy};
+ const step=async b=>{if(busy)return;const A=L(cs.a),me=cs;busy=1;ui();const m=b?inv(A[i-1]):A[i];const ok=await cube.move(m);busy=0;if(!ok||me!==cs)return;i+=b?-1:1;ui()};
+ const reset=()=>{play=0;i=0;cube.set(cs.s);ui()};
+ q('.bk').onclick=()=>{play=0;step(1)};q('.fw').onclick=()=>{play=0;step()};
+ q('.pl').onclick=async()=>{if(play){play=0;return ui()}if(i==L(cs.a).length)reset();const t=play=Math.random()||1;ui();while(busy)await wait(50);while(play===t&&i<L(cs.a).length){await step();if(play===t)await wait(420)}if(play===t){play=0;ui()}};
+ if(d.c[1])q('.cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cs=d.c[b.dataset.k];el.querySelectorAll('.cs button').forEach(x=>x.setAttribute('aria-pressed',x==b));reset()};
+ ui()});
+
+const c1=new Cube($('c1'),SOL);
+$('mv').innerHTML=['U',"U'",'R',"R'",'F',"F'"].map(m=>`<button data-m="${m}"><b>${m}</b>${NAME[m]}</button>`).join('');
+$('mv').onclick=e=>{const b=e.target.closest('button');if(b){$('s1').textContent=b.dataset.m+': '+NAME[b.dataset.m];c1.move(b.dataset.m,800)}};
+$('r1').onclick=()=>{c1.set(SOL);$('s1').textContent='Zkus některý tah'};
+
+const c6=new Cube($('c6'),SOL);let hist=[],base=SOL,cnt=0,H=null,mode=0,lock=0;
+const pick=a=>a[Math.random()*a.length|0],MODES=['Celá kostka','Žlutý vršek','Poslední rohy','Moje kostka'];
+const mix=k=>{let s=SOL;do{s=SOL;if(k==0)for(let i=0,l='';i<14;i++){const m=pick(['U','R','F'].filter(x=>x!=l));l=m;s=run(s,pick([m,m+"'",m+' '+m]))}
+ else for(let i=0;i<6;i++)s=run(run(s,rep('U',Math.random()*4|0)),k==1?pick([SUNE,SWAP]):SWAP)}while(k==1?nY(s)==4:k==2?["","U","U U","U'"].some(a=>solved(run(s,a))):solved(s));return s};
+const say=(t,x)=>{$('ht').textContent=t;$('hx').textContent=x};
+const fresh=k=>{mode=k;base=mix(k);hist=[];cnt=0;H=null;lock=0;c6.set(base);say(MODES[k],['Začni bílou vrstvou dole.','Spodek je hotový. Kolik žlutých kouká nahoru?','Vršek i spodek sedí. Najdi bok se dvěma stejnými barvami.'][k]);t6()};
+const t6=()=>{$('s6').textContent='Tahů: '+cnt;const A=H?L(H.a):[],k=H?H.i||0:0;$('hc').innerHTML=A.map((m,i)=>`<span class="${i<k?'ok':i==k?'on':''}">${m[0]=='y'?(m[1]?'celá →':'celá ←'):m}</span>`).join('');$('show').disabled=$('step').disabled=k>=A.length||!!lock;$('hint').disabled=!!lock;document.querySelectorAll('#modes button').forEach((b,i)=>b.setAttribute('aria-pressed',i==($('mine').hidden?mode:3)));document.querySelectorAll('#pad button').forEach(b=>b.disabled=!!lock)};
+$('modes').innerHTML=MODES.map((n,i)=>`<button data-k="${i}">${n}</button>`).join('');
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;$('mine').hidden=k!=3;if(k<3)fresh(k);else t6()};
+$('pad').innerHTML=['U',"U'",'R',"R'",'F',"F'"].map(m=>`<button data-m="${m}" aria-label="${NAME[m]}">${m}</button>`).join('')+`<button data-m="z" class="w">Vrátit tah</button><button data-m="y" class="w">Celá kostka ←</button><button data-m="y'" class="w">Celá kostka →</button>`;
+const go=async(m,keep)=>{const me=hist;me.push(m);if(m[0]!='y')cnt++;if(keep)H.i=(H.i||0)+1;else H=null;t6();await c6.move(m,300);if(me===hist&&!c6.m&&solved(c6.s)){H=null;say('Složeno!','Skvělá práce. Ťukni na režim nahoře a dostaneš nové zamíchání.');t6()}};
+$('pad').onclick=async e=>{const b=e.target.closest('button');if(!b||lock)return;const m=b.dataset.m;if(m!='z')return go(m);const l=hist.pop();if(l){if(l[0]!='y')cnt--;H=null;t6();c6.move(inv(l),300)}};
+const now=()=>hist.reduce(mv,base);
+$('hint').onclick=()=>{H=hint(now());say(H.t,H.x);t6()};
+const after=()=>{if(H&&H.i>=L(H.a).length&&!solved(now())){H=null;say('Krok hotový','Zkus najít další krok, nebo si znovu řekni o radu.')}t6()};
+$('step').onclick=async()=>{const m=L(H.a)[H.i||0],me=hist;lock=1;t6();$('hx').textContent=m+': '+NAME[m];await go(m,1);if(me!==hist)return;lock=0;after()};
+$('show').onclick=async()=>{const me=hist,A=L(H.a);lock=1;t6();for(let i=H.i||0;i<A.length;i++){if(me!==hist)return;$('hx').textContent=A[i]+': '+NAME[A[i]];await go(A[i],1);await wait(250)}if(me!==hist)return;lock=0;after()};
+
+/*PHOTO*/
+const COL='WYORGB',hsv=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),d=M-Math.min(r,g,b);let h=!d?0:M==r?(g-b)/d:M==g?2+(b-r)/d:4+(r-g)/d;return[(h*60+360)%360,M?d/M:0,M]};
+const HUE={Y:58,O:20,R:357,G:112,B:214};
+const costs=c=>{const[h,s]=hsv(c),o={W:Math.min(4,s/.28)};for(const k in HUE){const d=Math.abs((h-HUE[k]+540)%360-180);o[k]=Math.min(4,d/22)+Math.max(0,.5-s)*6}return o};
+const CW=(x,y,z)=>x*y*z>0?[1,0,2]:[1,2,0],POS=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])POS.push([x,y,z]);
+const PIECE=POS.map(p=>{const c=at(SOL,...p);return CW(...p).map(i=>c[i])});
+const fit=seen=>{
+ const C=POS.map(p=>PIECE.map(q=>[0,1,2].map(o=>{const w=CW(...p);let t=0;q.forEach((c,i)=>{const e=seen[[...p,'xyz'[w[(i+o)%3]]]];if(e)for(const v of e)t+=v[c]});return t})));
+ let F=new Map([['0,0',[0,[]]]]);
+ for(let i=0;i<8;i++){const N=new Map;for(const[k,[v,l]]of F){const[m,t]=k.split(',').map(Number);for(let j=0;j<8;j++)if(!(m>>j&1))for(let o=0;o<3;o++){const n=(m|1<<j)+','+(t+o)%3,c=v+C[i][j][o];if(!N.has(n)||N.get(n)[0]>c)N.set(n,[c,[...l,[j,o]]])}}F=N}
+ const[v,l]=F.get('255,0'),s=[];l.forEach(([j,o],i)=>{const p=POS[i],w=CW(...p);PIECE[j].forEach((c,k)=>s[ix[[...p,'xyz'[w[(k+o)%3]]]]]=c)});return[v,s]};
+const V=[[1,1,1],[-1,1,1],[-1,1,-1],[1,1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]];
+const Q=[[1,2,3,0,'y'],[1,0,5,6,'z'],[0,3,4,5,'x']],CN7=['roh nejblíž k tobě na horní hraně','levý horní roh','zadní horní roh','pravý horní roh','pravý dolní roh','spodní roh nejblíž k tobě','levý dolní roh'];
+const hom=(p,u,v)=>{const[a,b,c,d]=p,sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],x1=b[0]-c[0],y1=b[1]-c[1],x2=d[0]-c[0],y2=d[1]-c[1],D=x1*y2-x2*y1||1e-9,g=(sx*y2-x2*sy)/D,h=(x1*sy-sx*y1)/D,w=g*u+h*v+1;return[((b[0]-a[0]+g*b[0])*u+(d[0]-a[0]+h*d[0])*v+a[0])/w,((b[1]-a[1]+g*b[1])*u+(d[1]-a[1]+h*d[1])*v+a[1])/w]};
+const spin=(p,k)=>{let[x,y,z,a]=p;for(;k--;)[x,y,z,a]=RY([x,y,z,a]);return[x,y,z,a]};
+const ph=[0,1].map(i=>{const el=document.querySelector(`.ph[data-i="${i}"]`),c=el.querySelector('canvas');return{i,el,c,g:c.getContext('2d',{willReadFrequently:true}),img:null,pt:[],st:[]}});
+let mineS=null;
+const stickers=p=>{const out=[],dt=p.g.getImageData(0,0,p.c.width,p.c.height),W=p.c.width;for(const q of Q)for(let n=0;n<4;n++){const co=q.slice(0,4).map(i=>p.pt[i]),uv=[[.25,.25],[.75,.25],[.75,.75],[.25,.75]][n],r=[[],[],[]];
+ for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const[x,y]=hom(co,uv[0]+a*.04,uv[1]+b*.04).map(Math.round),o=(y*W+x)*4;if(x>=0&&x<W&&y>=0&&y<p.c.height)for(let k=0;k<3;k++)r[k].push(dt.data[o+k])}
+ const at3=V[q[n]];out.push({p:[...at3,q[4]],xy:hom(co,...uv),c:r.map(l=>l.sort((a,b)=>a-b)[l.length>>1]??128)})}return out};
+const seenBy=(l,k)=>{const o={};for(const s of l){const e=s.fix?Object.fromEntries([...COL].map(c=>[c,c==s.fix?0:50])):costs(s.c);(o[spin(s.p,k)]??=[]).push(e)}return o};
+const calc=()=>{mineS=null;$('use').disabled=true;$('mr').textContent='';if(ph.some(p=>p.st.length<12)){ph.forEach(paint);return}
+ const all=k=>{const a=seenBy(ph[0].st,0),b=seenBy(ph[1].st,k);for(const x in b)(a[x]??=[]).push(...b[x]);return fit(a)};
+ const R=[all(2),all(1),all(3),all(0)],ok=R[0][0]<=Math.min(...R.map(r=>r[0]))+2;
+ mineS=R[0][1];ph.forEach(paint);
+ const warn=ph.some(p=>p.st.some(s=>!s.fix&&costs(s.c)[mineS[ix[spin(s.p,p.i*2)]]]>2.2));
+ $('mr').textContent=!ok?'Druhá fotka nejspíš není otočená přesně o půl otáčky, nebo se mezi fotkami pohnula vrstva. Vyfoť ji prosím znovu.':warn?'Některou barvou si nejsem jistý. Porovnej kolečka s kostkou a špatné oprav ťuknutím.':'Hotovo. Porovnej kolečka s barvami kostky. Špatné opravíš ťuknutím.';
+ $('use').disabled=!ok};
+const paint=p=>{if(!p.img)return;const{g,c}=p,z=c.width/(c.clientWidth||350);g.drawImage(p.img,0,0,c.width,c.height);
+ if(p.pt.length==7&&!p.st.length)return;
+ const ln=(w,f)=>{g.strokeStyle=f;g.lineWidth=w*z;g.beginPath();for(const[a,b]of[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[6,1],[0,5]])if(p.pt[a]&&p.pt[b]){g.moveTo(...p.pt[a]);g.lineTo(...p.pt[b])}g.stroke()};ln(4,'#14161a');ln(2,'#fff');
+ p.pt.forEach(q=>{g.beginPath();g.arc(...q,7*z,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=3*z;g.strokeStyle='#14161a';g.stroke()});
+ p.st.forEach(s=>{const k=mineS?mineS[ix[spin(s.p,p.i*2)]]:null;g.beginPath();g.arc(...s.xy,10*z,0,7);g.fillStyle=k?HEX[k]:`rgb(${s.c})`;g.fill();g.lineWidth=3*z;g.strokeStyle='#14161a';g.stroke()});
+ const t=p.el.querySelector('.tip');t.textContent=p.pt.length<7?`Ťukni na ${p.pt.length+1}. bod: ${CN7[p.pt.length]}`:'Bílé body můžeš posunout přesně na rohy.'};
+const resamp=p=>{p.g.drawImage(p.img,0,0,p.c.width,p.c.height);const old=p.st;p.st=p.pt.length==7?stickers(p):[];p.st.forEach((s,i)=>{if(old[i]?.fix)s.fix=old[i].fix});calc()};
+ph.forEach(p=>{const c=p.c,pal=p.el.querySelector('.pal');
+ $('f'+p.i).onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image,tip=p.el.querySelector('.tip');im.onload=()=>{const k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight));c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.hidden=false;p.img=im;p.pt=[];p.st=[];pal.innerHTML='';tip.textContent='';p.el.querySelector('.re').hidden=false;calc()};im.onerror=()=>{tip.textContent='Tuhle fotku se nepodařilo otevřít. Zkus JPG nebo snímek obrazovky.'};im.src=u;e.target.value=''};
+ p.el.querySelector('.re').onclick=()=>{p.pt=[];p.st=[];pal.innerHTML='';calc()};
+ const xy=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]},near=(q,l,f)=>{let m=f*c.width/c.clientWidth,k=-1;l.forEach((a,i)=>{const d=Math.hypot(a[0]-q[0],a[1]-q[1]);if(d<m){m=d;k=i}});return k};
+ let d=null;
+ c.onpointerdown=e=>{const q=xy(e);pal.innerHTML='';const k=near(q,p.pt,24),s=near(q,p.st.map(s=>s.xy),22);
+  if(p.pt.length<7&&k<0){p.pt.push(q);d=[p.pt.length-1,...q]}else if(k>=0)d=[k,...q];else if(s>=0){pal.innerHTML=[...COL].map(x=>`<button data-c="${x}" aria-label="${CN[x]}" style="background:${HEX[x]}"></button>`).join('');pal.onclick=ev=>{const b=ev.target.closest('button');if(b){p.st[s].fix=b.dataset.c;pal.innerHTML='';calc()}};return}
+  if(d){c.setPointerCapture(e.pointerId);p.st=[];paint(p)}};
+ c.onpointermove=e=>{if(!d)return;const q=xy(e);p.pt[d[0]]=[p.pt[d[0]][0]+q[0]-d[1],p.pt[d[0]][1]+q[1]-d[2]];d=[d[0],...q];paint(p)};
+ c.onpointerup=c.onpointercancel=()=>{if(d){d=null;resamp(p)}}});
+$('use').onclick=()=>{$('mine').hidden=true;mode=3;base=mineS;hist=[];cnt=0;H=null;lock=0;c6.set(base);say('Tvoje kostka je načtená','Drž ji stejně jako na první fotce: předek je levý bok. Ťukni na „Poraď mi“ a tahy dělej zároveň na své kostce.');t6();$('ht').scrollIntoView({block:'center'})};
+
+
+const FC=['#b9141f','#1e63c8','#ffffff','#ffdb1f','#ff7f1f','#14692b'],ID=['tahy','rohy','bila','zluta','konec','trenink'];let done=[];try{done=JSON.parse(localStorage.getItem('kurz2x2')||'[]')}catch{}
+if(!Array.isArray(done))done=[];
+const pg=()=>{$('prog').textContent=`Hotové lekce: ${done.length} ze 6`;$('faces').innerHTML=ID.map((d,i)=>`<li><a href="#${d}" aria-label="Lekce ${i+1}${done.includes(d)?', hotová':''}" style="${done.includes(d)?`background:${FC[i]};color:${i>1&&i<5?'#14161a':'#fff'}`:''}">${i+1}</a></li>`).join('');ID.forEach(d=>{const b=document.querySelector(`#${d} .done`);b.setAttribute('aria-pressed',done.includes(d));b.textContent=done.includes(d)?'Umím to ✓':'Označit: umím to'})};
+ID.forEach(d=>{const b=document.createElement('button');b.className='done';b.onclick=()=>{done=done.includes(d)?done.filter(x=>x!=d):[...done,d];try{localStorage.setItem('kurz2x2',JSON.stringify(done))}catch{}pg()};$(d).firstElementChild.append(b)});
+pg();
+fresh(0);
+}
+</script></body></html>
